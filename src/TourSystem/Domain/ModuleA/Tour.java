@@ -10,7 +10,9 @@ import TourSystem.Exceptions.ValidationException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Tour extends BaseEntity{
     private final String TourCode;
@@ -78,14 +80,31 @@ public class Tour extends BaseEntity{
     }
     /*Điểm đến */
     public void AddDestination(String DestinationId){
-        Validators.requireText(DestinationId, "Mã điểm đến");
-        if (DestinationIds.contains(DestinationId)) throw new BusinessRuleException("Điểm đến đã có trong tour");
-        DestinationIds.add(DestinationId);
+        String destinationId = Validators.requireText(DestinationId, "Mã điểm đến");
+        if (DestinationIds.contains(destinationId)) throw new BusinessRuleException("Điểm đến đã có trong tour");
+        DestinationIds.add(destinationId);
         touch();
     }
 
     public void removeDestination(String DestinationId){
-        if (!DestinationIds.remove(DestinationId)) throw new NotFoundException("Tour không có điểm đến: " + DestinationId);
+        String destinationId = Validators.requireText(DestinationId, "Mã điểm đến");
+        if (!DestinationIds.remove(destinationId)) throw new NotFoundException("Tour không có điểm đến: " + destinationId);
+        touch();
+    }
+
+    /** Replaces the tour's destination list after validating the whole input. */
+    public void AssignDestinations(List<String> destinationIds) {
+        Validators.requireNotNull(destinationIds, "Danh sách điểm đến");
+        Set<String> normalizedIds = new LinkedHashSet<>();
+        for (String destinationId : destinationIds) {
+            String id = Validators.requireText(destinationId, "Mã điểm đến");
+            if (!normalizedIds.add(id)) {
+                throw new BusinessRuleException("Điểm đến bị trùng trong danh sách: " + id);
+            }
+        }
+        if (DestinationIds.equals(new ArrayList<>(normalizedIds))) return;
+        DestinationIds.clear();
+        DestinationIds.addAll(normalizedIds);
         touch();
     }
 
@@ -105,6 +124,22 @@ public class Tour extends BaseEntity{
         ItineraryDay old = FindDay(day.getDayNo());
         if (old == null) throw new NotFoundException("Chưa có lịch trình ngày " + day.getDayNo());
         Itinerary.set(Itinerary.indexOf(old), day);
+        touch();
+    }
+
+    public void RemoveItineraryDay(int dayNo) {
+        if (dayNo < 1) throw new ValidationException("Số ngày phải từ 1 trở lên");
+        ItineraryDay day = FindDay(dayNo);
+        if (day == null) throw new NotFoundException("Chưa có lịch trình ngày " + dayNo);
+        Itinerary.remove(day);
+        touch();
+    }
+
+    public void SetPricingAndCapacity(BigDecimal price, int capacity) {
+        BigDecimal validatedPrice = Validators.requirePositive(price, "Giá tour");
+        int validatedCapacity = Validators.requirePositive(capacity, "Sức chứa tối đa");
+        this.BasePrice = validatedPrice;
+        this.MaxCapacity = validatedCapacity;
         touch();
     }
     private void CheckDay(ItineraryDay day) {

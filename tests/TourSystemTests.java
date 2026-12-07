@@ -25,7 +25,11 @@ import TourSystem.Exceptions.ValidationException;
 public final class TourSystemTests {
     private static int passed;
 
-    private TourSystemTests() {}
+    TourSystemTests() {}
+
+    void allSharedModuleAssertionsPass() throws Exception {
+        main(new String[0]);
+    }
 
     public static void main(String[] args) throws Exception {
         testBaseEntity();
@@ -114,7 +118,7 @@ public final class TourSystemTests {
 
     private static void testPasswordResetToken() {
         PasswordResetToken token = new PasswordResetToken("account-1", "reset-code", 5);
-        assertEquals("account-1", token.getAccountIf(), "reset token account id");
+        assertEquals("account-1", token.getAccountId(), "reset token account id");
         assertTrue(token.VerifyCode("reset-code"), "correct reset code verifies");
         assertFalse(token.VerifyCode("wrong-code"), "wrong reset code fails");
         assertTrue(token.IsUsable(3), "new reset token is usable");
@@ -140,7 +144,7 @@ public final class TourSystemTests {
         UserAccount account = new UserAccount("  linhtour  ", "Tour!2026[secure].*", "linh@example.com",
                 "person-1", "role-1");
         assertEquals("linhtour", account.getUsername(), "username is trimmed");
-        assertEquals(AccountStatus.ACTIVE, account.geStatus(), "new account is active");
+        assertEquals(AccountStatus.ACTIVE, account.getStatus(), "new account is active");
         assertTrue(account.VerifyPassword("Tour!2026[secure].*"), "account verifies its correct password");
         assertFalse(account.VerifyPassword("wrong"), "account rejects a wrong password");
         assertFalse(account.VerifyPassword(null), "account rejects a null password");
@@ -162,7 +166,7 @@ public final class TourSystemTests {
         assertThrows(AuthorizationException.class, () -> account.ResetPassword("Next#43"),
                 "locked account cannot reset password");
         account.Unlock();
-        assertEquals(AccountStatus.ACTIVE, account.geStatus(), "unlock restores active state");
+        assertEquals(AccountStatus.ACTIVE, account.getStatus(), "unlock restores active state");
         account.ResetPassword("Reset#44");
         assertTrue(account.VerifyPassword("Reset#44"), "reset password verifies");
 

@@ -10,7 +10,11 @@ import TourSystem.Exceptions.ValidationException;
 public final class TourTest {
     private static int passed;
 
-    private TourTest() {}
+    TourTest() {}
+
+    void allTourAssertionsPass() {
+        main(new String[0]);
+    }
 
     public static void main(String[] args) {
         constructor_invalidDuration_throws();

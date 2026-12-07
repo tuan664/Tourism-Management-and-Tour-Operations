@@ -71,6 +71,7 @@ public class InMemoryRepository<T extends BaseEntity> implements IRepository<T>{
     
     @Override 
     public  List<T> Find(Predicate<T> condition){
+        if (condition == null) throw new IllegalArgumentException("Điều kiện tìm kiếm không được null");
         return items.values().stream().filter(condition).collect(Collectors.toList());
     }
     /*Lớp con ghi đề để làm việc sau mỗi thay đổi */

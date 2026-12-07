@@ -25,7 +25,7 @@ public class PasswordResetToken extends BaseEntity{
     }
 
     /*Getter & Setter */
-    public String getAccountIf(){
+    public String getAccountId(){
         return AccountId;
     }
 
@@ -61,5 +61,5 @@ public class PasswordResetToken extends BaseEntity{
 
     public boolean IsUsable(int maxAttempts){
         return !IsUsed && !IsExpired() && FailedAttempts < maxAttempts;
-     }
+    }
 }

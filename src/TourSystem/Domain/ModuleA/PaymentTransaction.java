@@ -15,16 +15,24 @@ public class PaymentTransaction extends BaseEntity{
     private final PaymentType Type;
     private final BigDecimal Amount;
     private final PaymentMethod Method;
+    private final String RelatedTransactionId;
     private TransactionStatus Status;
     private String GatewayRef;
     private String FailureReason;
 
     public PaymentTransaction(String BookingId, PaymentType Type, BigDecimal Amount, PaymentMethod Method) throws ValidationException{
+        this(BookingId, Type, Amount, Method, null);
+    }
+
+    public PaymentTransaction(String BookingId, PaymentType Type, BigDecimal Amount, PaymentMethod Method,
+                              String RelatedTransactionId) throws ValidationException{
         this.BookingId = Validators.requireText(BookingId, "Mã booking");
         this.Type = Validators.requireNotNull(Type, "Loại giao dịch");
         if (Amount == null || Amount.signum() <= 0) throw new ValidationException("Số tiền phải lớn hơn không");
         this.Amount = Amount;
         this.Method = Validators.requireNotNull(Method, "Phương thức thanh toán");
+        this.RelatedTransactionId = RelatedTransactionId == null || RelatedTransactionId.isBlank()
+                ? null : RelatedTransactionId.trim();
         this.Status = TransactionStatus.PENDING;
     }
 
@@ -41,6 +49,9 @@ public class PaymentTransaction extends BaseEntity{
     public PaymentMethod getMethod(){
         return Method;
     }
+    public String getRelatedTransactionId(){
+        return RelatedTransactionId;
+    }
     public TransactionStatus getStatus(){
         return Status;
     }
@@ -53,16 +64,22 @@ public class PaymentTransaction extends BaseEntity{
 
     public void MarkSuccess(String ref){
         ensurePending();
-        this.GatewayRef = ref;
+        this.GatewayRef = Validators.requireText(ref, "Mã tham chiếu giao dịch");
         this.Status = TransactionStatus.SUCCESS;
         touch();
     }
 
-    public void MarkFaied(String Reason){
+    public void MarkFailed(String Reason){
         ensurePending();
         this.FailureReason = Reason;
         this.Status = TransactionStatus.FAILED;
         touch();
+    }
+
+    /** @deprecated Use {@link #MarkFailed(String)}. */
+    @Deprecated
+    public void MarkFaied(String Reason){
+        MarkFailed(Reason);
     }
 
     public boolean IsSuccess(){

@@ -47,12 +47,18 @@ public class UserAccount extends BaseEntity{
         return RoleId;
     }
 
-    public AccountStatus geStatus(){
+    public AccountStatus getStatus(){
         return Status;
     }
 
     public LocalDateTime getLastLoginAt(){
         return LastLoginAt;
+    }
+
+    public void RecordLogin(){
+        if (isLocked()) throw new AuthorizationException("Tài khoản đang bị khóa");
+        LastLoginAt = LocalDateTime.now();
+        touch();
     }
 
     public boolean isLocked(){
@@ -108,5 +114,22 @@ public class UserAccount extends BaseEntity{
 
     private static boolean isBlank(String s){
         return s == null || s.trim().isEmpty();
+    }
+
+    public void ChangeRole(String roleId){
+        if (roleId == null || roleId.isBlank())
+            throw new ValidationException("Role không được để trống");
+        String normalizedRoleId = roleId.trim();
+        if (normalizedRoleId.equals(this.RoleId))
+            return;
+        this.RoleId = normalizedRoleId;
+        touch();
+    }
+
+    public void UpdateInfo(String email, String roleId, String personId) {
+        this.Email = email;
+        this.RoleId = roleId;
+        this.PersonId = personId;
+        touch();
     }
 }

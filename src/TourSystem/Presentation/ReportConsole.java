@@ -1,9 +1,9 @@
 package TourSystem.Presentation;
 
-import TourSystem.Business.ReportsAndStatistics.BookingStatisticsService;
-import TourSystem.Business.ReportsAndStatistics.ProfitReportService;
-import TourSystem.Business.ReportsAndStatistics.RevenueReportService;
-import TourSystem.Domain.ReportsAndStatistics.*;
+import TourSystem.Business.ModuleD.BookingStatisticsService;
+import TourSystem.Business.ModuleD.ProfitReportService;
+import TourSystem.Business.ModuleD.RevenueReportService;
+import TourSystem.Domain.ModuleD.*;
 
 public class ReportConsole {
     private final RevenueReportService revenueService;

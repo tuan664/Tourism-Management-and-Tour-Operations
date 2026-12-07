@@ -1,10 +1,10 @@
 package TourSystem.Data;
 
 import TourSystem.Domain.Common.BaseEntity;
-import TourSystem.Domain.TourOperations.LodgingService;
-import TourSystem.Domain.TourOperations.MealService;
-import TourSystem.Domain.TourOperations.TransportService;
-import TourSystem.Domain.TourOperations.TravelService;
+import TourSystem.Domain.ModuleB.LodgingService;
+import TourSystem.Domain.ModuleB.MealService;
+import TourSystem.Domain.ModuleB.TransportService;
+import TourSystem.Domain.ModuleB.TravelService;
 import TourSystem.Exceptions.NotFoundException;
 import java.util.ArrayList;
 import java.util.List;

@@ -1,6 +1,6 @@
 package TourSystem.Business.Contracts;
 
-import TourSystem.Domain.TourOperations.ServiceCostEntry;
+import TourSystem.Domain.ModuleB.ServiceCostEntry;
 import java.util.List;
 
 public interface IServiceCostQueryService {

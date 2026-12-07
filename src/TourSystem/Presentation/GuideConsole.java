@@ -1,10 +1,10 @@
 package TourSystem.Presentation;
 
-import TourSystem.Business.TourOperations.IncidentService;
-import TourSystem.Business.TourOperations.TourProgressService;
+import TourSystem.Business.ModuleB.IncidentService;
+import TourSystem.Business.ModuleB.TourProgressService;
 import TourSystem.Domain.Enums.IncidentSeverity;
-import TourSystem.Domain.TourOperations.TourIncident;
-import TourSystem.Domain.TourOperations.TourProgressLog;
+import TourSystem.Domain.ModuleB.TourIncident;
+import TourSystem.Domain.ModuleB.TourProgressLog;
 import java.util.List;
 
 public class GuideConsole {

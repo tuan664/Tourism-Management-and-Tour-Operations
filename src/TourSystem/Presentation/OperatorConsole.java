@@ -1,8 +1,8 @@
 package TourSystem.Presentation;
 
-import TourSystem.Business.TourOperations.*;
+import TourSystem.Business.ModuleB.*;
 import TourSystem.Domain.Enums.*;
-import TourSystem.Domain.TourOperations.*;
+import TourSystem.Domain.ModuleB.*;
 import TourSystem.Domain.ModuleA.BookingPassenger;
 import java.math.BigDecimal;
 import java.time.LocalDate;

@@ -49,12 +49,17 @@ public class Booking extends BaseEntity{
     public LocalDateTime getConfirmedAt() { return ConfirmedAt; }
     public String getCancelReason() { return CancelReason; }
     public boolean isPassengerListFinalized() { return PassengerListFinalized; }
+    public int getPassengerCount() { return Passengers.size(); }
 
     public void AddPassenger(BookingPassenger passenger) throws BusinessRuleException {
         Validators.requireNotNull(passenger, "Hành khách");
         ensureEditable();
         Passengers.add(passenger);
         touch();
+    }
+
+    public void addPassenger(BookingPassenger passenger) throws BusinessRuleException {
+        AddPassenger(passenger);
     }
 
     public void RemovePassenger(String PassengerId){
@@ -90,6 +95,10 @@ public class Booking extends BaseEntity{
         touch();
     }
 
+    public void finalizePassengerList() {
+        FinalizePassengerList();
+    }
+
     /*Price */
     /*Tổng tiền do BookingService tính bằng IPricingStrategy rồi truyền vào */
     public void ApplyPricing(BigDecimal total, double depositRate) {
@@ -103,6 +112,10 @@ public class Booking extends BaseEntity{
         touch();
     }
 
+    public void applyPricing(BigDecimal total, double depositRate) {
+        ApplyPricing(total, depositRate);
+    }
+
     /*Trạng thái*/
     public void Confirm(){
         if (Status != BookingStatus.PENDING) throw new BusinessRuleException("Chỉ booking PENDING mới xác nhận được");
@@ -112,12 +125,20 @@ public class Booking extends BaseEntity{
         touch();
     }
 
+    public void confirm() {
+        Confirm();
+    }
+
     public void Cancel(String reason){
         if (Status != BookingStatus.PENDING && Status != BookingStatus.CONFIRMED)
             throw new BusinessRuleException("Không thể hủy booking khi ở trạng thái: " + Status);
         this.CancelReason = Validators.requireText(reason, "Lí do hủy");
         Status = BookingStatus.CANCELLED;
         touch();
+    }
+
+    public void cancel(String reason) {
+        Cancel(reason);
     }
 
     public void complete(){
@@ -130,7 +151,7 @@ public class Booking extends BaseEntity{
 
     /*Giữ chỗ: Business Rule */
     public boolean IsHoldingExpired(LocalDateTime now){
-        return Status == BookingStatus.PENDING && now.isAfter(SeatHoldExpiresAt);
+        return Status == BookingStatus.PENDING && !now.isBefore(SeatHoldExpiresAt);
     }
 
     public boolean IsHoldingSeats(LocalDateTime now){
@@ -139,6 +160,10 @@ public class Booking extends BaseEntity{
             case PENDING -> !IsHoldingExpired(now);
             default -> false;
         };
+    }
+
+    public boolean isHoldingSeats(LocalDateTime now){
+        return IsHoldingSeats(now);
     }
 
     public boolean IsHoldingSeats(){

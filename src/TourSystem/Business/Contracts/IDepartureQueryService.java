@@ -1,6 +1,8 @@
 package TourSystem.Business.Contracts;
 
-import TourSystem.Domain.TourOperations.TourDeparture;
+import TourSystem.Domain.ModuleB.TourDeparture;
+
+
 
 public interface IDepartureQueryService {
     TourDeparture getDeparture(String departureId);
