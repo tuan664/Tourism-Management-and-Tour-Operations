@@ -57,6 +57,16 @@ public class DepartureService implements IDepartureService, IDepartureQueryServi
         return (d.getStatus() == DepartureStatus.SCHEDULED || d.getStatus() == DepartureStatus.PLANNING)
                 && d.getStartDate().isAfter(LocalDate.now()) && getAvailableSeats(id) > 0;
     }
+    @Override public java.util.List<TourDeparture> getOpenDepartures() {
+        return departureRepo.Find(d -> (d.getStatus() == DepartureStatus.SCHEDULED
+                || d.getStatus() == DepartureStatus.PLANNING)
+                && d.getStartDate().isAfter(LocalDate.now())
+                && d.getCapacity() - bookingQuery.countBookedSeats(d.getId()) > 0);
+    }
+    @Override public java.util.List<TourDeparture> getDepartures() {
+        authorization.ensurePermission("DEPARTURE_MANAGE");
+        return departureRepo.GetAll();
+    }
     public int getGuestCount(String id) { return bookingQuery.countBookedSeats(id); }
     @Override public boolean checkDepartureConditions(String id) {
         TourDeparture d = getDeparture(id);

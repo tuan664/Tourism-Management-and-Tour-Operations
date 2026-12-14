@@ -183,3 +183,4 @@ public class BookingService implements IBookingService {
             throw new InsufficientCapacityException("Chỉ còn " + available + " chỗ, cần " + needed);
     }
 }
+ 

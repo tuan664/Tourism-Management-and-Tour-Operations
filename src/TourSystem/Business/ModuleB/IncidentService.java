@@ -38,4 +38,10 @@ public class IncidentService {
         authorization.ensurePermission("INCIDENT_MANAGE");
         return incidentRepo.Find(i -> i.getDepartureId().equals(departureId));
     }
+    public List<TourIncident> getMyIncidents(String guideId) {
+        authorization.ensurePermission("INCIDENT_REPORT");
+        if (!authorization.isCurrentPerson(guideId))
+            throw new TourSystem.Exceptions.AuthorizationException("Chá»‰ cÃ³ thá»ƒ xem cÃ¡c sá»± cá»‘ do chÃ­nh mÃ¬nh bÃ¡o cÃ¡o");
+        return incidentRepo.Find(i -> i.getReportedByGuideId().equals(guideId));
+    }
 }

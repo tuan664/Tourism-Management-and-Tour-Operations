@@ -5,5 +5,117 @@
     "Id": "e5fb8eda-f46e-4e63-830e-7ea8f0060576",
     "CreatedAt": "2026-11-29T22:34:49.752437200",
     "UpDatedAt": "2026-11-29T22:34:49.752437200"
+  },
+  {
+    "Code": "ACCOUNT_VIEW",
+    "Description": "account view",
+    "Id": "bfd53af5-2774-4bf1-9f54-b48adb266595",
+    "CreatedAt": "2026-12-14T01:55:48.360277500",
+    "UpDatedAt": "2026-12-14T01:55:48.360277500"
+  },
+  {
+    "Code": "ACCOUNT_MANAGE",
+    "Description": "account manage",
+    "Id": "8830625a-cb35-4906-8f6a-d6f3b1a49ac6",
+    "CreatedAt": "2026-12-14T01:55:48.368222300",
+    "UpDatedAt": "2026-12-14T01:55:48.368222300"
+  },
+  {
+    "Code": "ACCOUNT_ASSIGN_ROLE",
+    "Description": "account assign role",
+    "Id": "8b7de34a-a140-45f9-a87c-93f1862ec567",
+    "CreatedAt": "2026-12-14T01:55:48.372215200",
+    "UpDatedAt": "2026-12-14T01:55:48.372215200"
+  },
+  {
+    "Code": "ACCESS_LOG_VIEW",
+    "Description": "access log view",
+    "Id": "1be99e0d-f87f-4617-9e47-86afaa920324",
+    "CreatedAt": "2026-12-14T01:55:48.376201300",
+    "UpDatedAt": "2026-12-14T01:55:48.376201300"
+  },
+  {
+    "Code": "REPORT_VIEW",
+    "Description": "report view",
+    "Id": "56f2c38d-bf40-477d-9f93-435e5c4a0fe7",
+    "CreatedAt": "2026-12-14T01:55:48.381191700",
+    "UpDatedAt": "2026-12-14T01:55:48.381191700"
+  },
+  {
+    "Code": "DEPARTURE_MANAGE",
+    "Description": "departure manage",
+    "Id": "c3c7b24e-e878-45eb-8dd9-3ce4c6da2810",
+    "CreatedAt": "2026-12-14T01:55:48.386176",
+    "UpDatedAt": "2026-12-14T01:55:48.386176"
+  },
+  {
+    "Code": "PLAN_MANAGE",
+    "Description": "plan manage",
+    "Id": "0eb91408-8a39-4468-9b78-3eeb62528f46",
+    "CreatedAt": "2026-12-14T01:55:48.392159400",
+    "UpDatedAt": "2026-12-14T01:55:48.392159400"
+  },
+  {
+    "Code": "GUIDE_ASSIGN",
+    "Description": "guide assign",
+    "Id": "b71158da-29df-4429-b123-39070687adda",
+    "CreatedAt": "2026-12-14T01:55:48.396147700",
+    "UpDatedAt": "2026-12-14T01:55:48.396147700"
+  },
+  {
+    "Code": "GUIDE_MANAGE",
+    "Description": "guide manage",
+    "Id": "79896f48-172d-4f9c-8d8c-e7d73bee1f68",
+    "CreatedAt": "2026-12-14T01:55:48.401138300",
+    "UpDatedAt": "2026-12-14T01:55:48.401138300"
+  },
+  {
+    "Code": "VEHICLE_ASSIGN",
+    "Description": "vehicle assign",
+    "Id": "3cba39b9-443d-497e-8319-afd7ccc6875a",
+    "CreatedAt": "2026-12-14T01:55:48.406125100",
+    "UpDatedAt": "2026-12-14T01:55:48.406125100"
+  },
+  {
+    "Code": "VEHICLE_MANAGE",
+    "Description": "vehicle manage",
+    "Id": "a82065c9-2dfc-4e65-9e41-323e03a792aa",
+    "CreatedAt": "2026-12-14T01:55:48.411112400",
+    "UpDatedAt": "2026-12-14T01:55:48.411112400"
+  },
+  {
+    "Code": "PARTNER_MANAGE",
+    "Description": "partner manage",
+    "Id": "06b55349-4b6e-4b5f-8d82-2bbc13d1d02d",
+    "CreatedAt": "2026-12-14T01:55:48.417092200",
+    "UpDatedAt": "2026-12-14T01:55:48.417092200"
+  },
+  {
+    "Code": "SERVICE_RESERVE",
+    "Description": "service reserve",
+    "Id": "86afce46-30ad-4ee4-8512-ad7d8e0f879a",
+    "CreatedAt": "2026-12-14T01:55:48.422078600",
+    "UpDatedAt": "2026-12-14T01:55:48.422078600"
+  },
+  {
+    "Code": "INCIDENT_MANAGE",
+    "Description": "incident manage",
+    "Id": "5d941676-50fb-429b-aab4-a49319380de0",
+    "CreatedAt": "2026-12-14T01:55:48.426067900",
+    "UpDatedAt": "2026-12-14T01:55:48.426067900"
+  },
+  {
+    "Code": "TOUR_PROGRESS_UPDATE",
+    "Description": "tour progress update",
+    "Id": "7bb75393-675a-4b94-b773-fe518d5f2254",
+    "CreatedAt": "2026-12-14T01:55:48.443023",
+    "UpDatedAt": "2026-12-14T01:55:48.443023"
+  },
+  {
+    "Code": "INCIDENT_REPORT",
+    "Description": "incident report",
+    "Id": "592c24c0-823e-4e46-9955-fda0c733b8fa",
+    "CreatedAt": "2026-12-14T01:55:48.448525",
+    "UpDatedAt": "2026-12-14T01:55:48.448525"
   }
 ]

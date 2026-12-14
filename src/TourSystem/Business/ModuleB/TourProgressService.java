@@ -29,6 +29,7 @@ public class TourProgressService {
     }
     public List<TourProgressLog> getProgressLogs(String departureId) {
         authorization.ensurePermission("TOUR_PROGRESS_UPDATE");
-        return logRepo.Find(l -> l.getDepartureId().equals(departureId));
+        return logRepo.Find(l -> l.getDepartureId().equals(departureId)
+                && authorization.isCurrentPerson(l.getGuideId()));
     }
 }

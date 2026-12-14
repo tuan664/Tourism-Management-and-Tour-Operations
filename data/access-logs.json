@@ -1,0 +1,72 @@
+[
+  {
+    "AccountId": "a8ef807a-79a0-45d0-b7f4-ece9fe44b559",
+    "Action": "LOGIN",
+    "Resource": "authentication",
+    "Success": true,
+    "Timestamp": "2026-12-14T01:56:21.929637300",
+    "Id": "414784d2-430e-4d4f-aeb4-2f1401ab9f4d",
+    "CreatedAt": "2026-12-14T01:56:21.930634400",
+    "UpDatedAt": "2026-12-14T01:56:21.930634400"
+  },
+  {
+    "AccountId": "a8ef807a-79a0-45d0-b7f4-ece9fe44b559",
+    "Action": "LOGOUT",
+    "Resource": "authentication",
+    "Success": true,
+    "Timestamp": "2026-12-14T01:56:44.943146900",
+    "Id": "b4855dbe-6ad9-4c9d-925d-63718d0e75a8",
+    "CreatedAt": "2026-12-14T01:56:44.943146900",
+    "UpDatedAt": "2026-12-14T01:56:44.943146900"
+  },
+  {
+    "AccountId": "UNKNOWN",
+    "Action": "REGISTER",
+    "Resource": "authentication",
+    "Success": false,
+    "Timestamp": "2026-12-14T01:58:30.120979900",
+    "Id": "70ed59ca-cbc9-4260-bb7f-71fea343dc48",
+    "CreatedAt": "2026-12-14T01:58:30.121973600",
+    "UpDatedAt": "2026-12-14T01:58:30.121973600"
+  },
+  {
+    "AccountId": "a8ef807a-79a0-45d0-b7f4-ece9fe44b559",
+    "Action": "LOGIN",
+    "Resource": "authentication",
+    "Success": true,
+    "Timestamp": "2026-12-14T02:03:27.415711900",
+    "Id": "baf8a3af-3a5e-4977-a9d8-4ea89357cb1d",
+    "CreatedAt": "2026-12-14T02:03:27.446657",
+    "UpDatedAt": "2026-12-14T02:03:27.446657"
+  },
+  {
+    "AccountId": "a8ef807a-79a0-45d0-b7f4-ece9fe44b559",
+    "Action": "LOGOUT",
+    "Resource": "authentication",
+    "Success": true,
+    "Timestamp": "2026-12-14T02:06:22.132446400",
+    "Id": "62404b82-5605-4e87-b51c-ed93fe2c8b57",
+    "CreatedAt": "2026-12-14T02:06:22.132446400",
+    "UpDatedAt": "2026-12-14T02:06:22.132446400"
+  },
+  {
+    "AccountId": "c6d2b0f6-b398-4d03-a089-d529c239256f",
+    "Action": "LOGIN",
+    "Resource": "authentication",
+    "Success": true,
+    "Timestamp": "2026-12-14T02:06:29.541472600",
+    "Id": "a5d2bf15-cd46-456b-9833-deb1d42a5b2c",
+    "CreatedAt": "2026-12-14T02:06:29.541472600",
+    "UpDatedAt": "2026-12-14T02:06:29.541472600"
+  },
+  {
+    "AccountId": "c6d2b0f6-b398-4d03-a089-d529c239256f",
+    "Action": "LOGOUT",
+    "Resource": "authentication",
+    "Success": true,
+    "Timestamp": "2026-12-14T02:06:52.698179200",
+    "Id": "e116cb26-102e-46c9-b02d-9e0e4a1b74cf",
+    "CreatedAt": "2026-12-14T02:06:52.698179200",
+    "UpDatedAt": "2026-12-14T02:06:52.698179200"
+  }
+]

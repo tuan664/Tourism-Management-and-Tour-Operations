@@ -1,0 +1,35 @@
+[
+  {
+    "Username": "dongngocbao",
+    "PasswordHash": "fZ/bkT0saGXP6JQSQ+TLwg\u003d\u003d:4grMeQhpMntKxa2HlhAId3x//dmXHGqgQOp5FdefVOY\u003d",
+    "Email": "dongngocbao101026@gmail.com",
+    "RoleId": "ee7cccf5-79fb-493e-9e75-6830ab2236cc",
+    "Status": "ACTIVE",
+    "LastLoginAt": "2026-12-14T02:03:27.409773800",
+    "Id": "a8ef807a-79a0-45d0-b7f4-ece9fe44b559",
+    "CreatedAt": "2026-12-14T01:56:21.907830200",
+    "UpDatedAt": "2026-12-14T02:04:33.467834300"
+  },
+  {
+    "Username": "abc",
+    "PasswordHash": "VXIpm67EPwXfQrQFz6/Z+A\u003d\u003d:fzu+17RXbtNT8aITd7aHTn/3aFL+1h+umLLz95DtLCU\u003d",
+    "Email": "dong1@gmail.com",
+    "PersonId": "1",
+    "RoleId": "132148cf-c752-44ef-9fce-041f527e6195",
+    "Status": "ACTIVE",
+    "Id": "ad0f3a14-9340-4db1-8baa-23b02c8fbffb",
+    "CreatedAt": "2026-12-14T02:05:15.767299700",
+    "UpDatedAt": "2026-12-14T02:05:15.767299700"
+  },
+  {
+    "Username": "bao123",
+    "PasswordHash": "ywH+lE0aVaLAuIzSknMgJw\u003d\u003d:pSmJ1+EZy/i2HAZwGBLZxCwc6x2u3rvF5vcVS6w7ays\u003d",
+    "Email": "bao@gmail.com",
+    "RoleId": "1125afbe-f6a8-4048-bf18-54ba23e12cbc",
+    "Status": "ACTIVE",
+    "LastLoginAt": "2026-12-14T02:06:29.535489900",
+    "Id": "c6d2b0f6-b398-4d03-a089-d529c239256f",
+    "CreatedAt": "2026-12-14T02:06:11.221476500",
+    "UpDatedAt": "2026-12-14T02:06:29.535489900"
+  }
+]
